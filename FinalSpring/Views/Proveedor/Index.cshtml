@@ -1,0 +1,71 @@
+@model IEnumerable<FinalSpring.Models.Proveedor>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Gestion de Proveedores</h1>
+
+<p>
+    <a asp-action="Create">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nit)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.RazonSocial)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Direccion)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Telefono)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Licencias)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Partes)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Equipos)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Nit)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.RazonSocial)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Direccion)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Telefono)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Licencias)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Partes)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Equipos)
+            </td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@item.ProveedorId">Edit</a> |
+                <a asp-action="Details" asp-route-id="@item.ProveedorId">Details</a> |
+                <a asp-action="Delete" asp-route-id="@item.ProveedorId">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
