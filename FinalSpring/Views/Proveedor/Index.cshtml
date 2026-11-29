@@ -7,8 +7,16 @@
 <h1>Gestion de Proveedores</h1>
 
 <p>
-    <a asp-action="Create">Create New</a>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
 </p>
+@* Capturar los errores enviados con el TempData *@
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
 <table class="table">
     <thead>
         <tr>
@@ -23,15 +31,6 @@
             </th>
             <th>
                 @Html.DisplayNameFor(model => model.Telefono)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Licencias)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Partes)
-            </th>
-            <th>
-                @Html.DisplayNameFor(model => model.Equipos)
             </th>
             <th></th>
         </tr>
@@ -52,18 +51,13 @@
                 @Html.DisplayFor(model => item.Telefono)
             </td>
             <td>
-                @Html.DisplayFor(model => item.Licencias)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Partes)
-            </td>
-            <td>
-                @Html.DisplayFor(model => item.Equipos)
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@item.ProveedorId">Edit</a> |
-                <a asp-action="Details" asp-route-id="@item.ProveedorId">Details</a> |
-                <a asp-action="Delete" asp-route-id="@item.ProveedorId">Delete</a>
+                <a asp-action="Edit" asp-route-id="@item.ProveedorId" class="btn btn-info">Edit</a>
+                <a asp-action="Details" asp-route-id="@item.ProveedorId" class="btn btn-warning">Details</a>
+                <form asp-action="Delete" asp-route-id="@item.ProveedorId" method="post" style="display:inline;"
+                    onsubmit="return confirm('Estas seguros de eliminar el registro?');">
+                    @Html.AntiForgeryToken()
+                    <button type="submit" class="btn btn-danger">Delete</button>
+                </form>
             </td>
         </tr>
 }

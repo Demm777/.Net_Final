@@ -1,0 +1,59 @@
+@model IEnumerable<FinalSpring.Models.Ubicacion>
+
+@{
+    ViewData["Title"] = "Index";
+}
+
+<h1>Gestion de Ubicaciones</h1>
+
+<p>
+    <a asp-action="Create" class="btn btn-success">Create New</a>
+</p>
+@* Capturar los errores enviados con el TempData *@
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Error"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+}
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Codigo)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Nombre)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Encargado.NombreCompleto)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(model => item.Codigo)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Nombre)
+            </td>
+            <td>
+                @Html.DisplayFor(model => item.Encargado.NombreCompleto)
+            </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.UbicacionId" class="btn btn-info">Edit</a>
+                    <a asp-action="Details" asp-route-id="@item.UbicacionId" class="btn btn-warning">Details</a>
+                    <form asp-action="Delete" asp-route-id="@item.UbicacionId" method="post" style="display:inline;"
+                          onsubmit="return confirm('Estas seguros de eliminar el registro?');">
+                        @Html.AntiForgeryToken()
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                    </form>
+                </td>
+        </tr>
+}
+    </tbody>
+</table>

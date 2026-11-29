@@ -6,6 +6,7 @@
         public string Documento { get; set; } = "";
         public string Nombres { get; set; } = "";
         public string Apellidos { get; set; } = "";
+        public string NombreCompleto => $"{Nombres} {Apellidos}";
         public string Celular { get; set; } = "";
         public string Correo { get; set; } = "";
 
