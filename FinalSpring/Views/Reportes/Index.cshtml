@@ -1,0 +1,174 @@
+﻿@{
+    ViewData["Title"] = "Módulo de Reportes";
+}
+
+<div class="container mt-4">
+    <h2>Módulo de Reportes</h2>
+    <p class="text-muted">Seleccione el reporte que desea generar o consultar en el sistema.</p>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Error"]</div>
+    }
+
+    <div class="row mt-4">
+        <!-- REPORTE 1: Ficha Técnica por Equipo -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-primary">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">Ficha Técnica por Equipo</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <p class="card-text text-muted">
+                        Genera la ficha técnica de un equipo específico junto con su ubicación, cuentadante, proveedor y partes registradas.
+                    </p>
+                    <form asp-action="FichaEquipo" method="get" class="mt-3">
+                        <div class="mb-3">
+                            <label for="id" class="form-label fw-bold">Seleccionar Equipo:</label>
+                            <select name="id" class="form-select" required>
+                                <option value="">-- Seleccione un equipo --</option>
+                                @if (ViewBag.EquiposList != null)
+                                {
+                                    @foreach (var eq in ViewBag.EquiposList)
+                                    {
+                                        <option value="@eq.EquipoId">@eq.Descripcion</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100">Generar Ficha Técnica</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTE 2: Listado General de Equipos -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-dark">
+                <div class="card-header bg-dark text-white">
+                    <h5 class="mb-0">Listado General de Equipos</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <p class="card-text text-muted">
+                        Muestra todos los equipos registrados con su ubicación, cuentadante y proveedor.
+                    </p>
+                    <a asp-action="ListadoEquipos" asp-route-tipoReporte="todos_equipos" class="btn btn-dark w-100 mt-3">
+                        Generar Listado General
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTE 3: Equipos por Ubicación -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-info">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">Equipos por Ubicación</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <form asp-action="ListadoEquipos" method="get" class="mt-2">
+                        <input type="hidden" name="tipoReporte" value="equipos_por_ubicacion" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Seleccionar Ubicación:</label>
+                            <select name="idFiltro" class="form-select" required>
+                                <option value="">-- Seleccione una ubicación --</option>
+                                @if (ViewBag.UbicacionesList != null)
+                                {
+                                    @foreach (var u in ViewBag.UbicacionesList)
+                                    {
+                                        <option value="@u.UbicacionId">@u.Codigo - @u.Nombre</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-info text-white w-100">Generar por Ubicación</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTE 4: Equipos por Encargado -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-secondary">
+                <div class="card-header bg-secondary text-white">
+                    <h5 class="mb-0">Equipos por Encargado</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <form asp-action="ListadoEquipos" method="get" class="mt-2">
+                        <input type="hidden" name="tipoReporte" value="equipos_por_encargado" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Seleccionar Encargado:</label>
+                            <select name="idFiltro" class="form-select" required>
+                                <option value="">-- Seleccione un encargado --</option>
+                                @if (ViewBag.EncargadosList != null)
+                                {
+                                    @foreach (var enc in ViewBag.EncargadosList)
+                                    {
+                                        <option value="@enc.EncargadoId">@enc.NombreCompleto</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-secondary w-100">Generar por Encargado</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTE 5: Equipos por Proveedor -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-warning">
+                <div class="card-header bg-warning">
+                    <h5 class="mb-0">Equipos por Proveedor</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <form asp-action="ListadoEquipos" method="get" class="mt-2">
+                        <input type="hidden" name="tipoReporte" value="equipos_por_proveedor" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Seleccionar Proveedor:</label>
+                            <select name="idFiltro" class="form-select" required>
+                                <option value="">-- Seleccione un proveedor --</option>
+                                @if (ViewBag.ProveedoresList != null)
+                                {
+                                    @foreach (var p in ViewBag.ProveedoresList)
+                                    {
+                                        <option value="@p.ProveedorId">@p.RazonSocial</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-warning w-100">Generar por Proveedor</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- REPORTE 6: Equipos por Tipo -->
+        <div class="col-md-6 mb-4">
+            <div class="card shadow-sm h-100 border-success">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">Equipos por Tipo</h5>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-between">
+                    <form asp-action="ListadoEquipos" method="get" class="mt-2">
+                        <input type="hidden" name="tipoReporte" value="equipos_por_tipo" />
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">Seleccionar Tipo:</label>
+                            <select name="textoFiltro" class="form-select" required>
+                                <option value="">-- Seleccione un tipo --</option>
+                                @if (ViewBag.TiposList != null)
+                                {
+                                    @foreach (var t in ViewBag.TiposList)
+                                    {
+                                        <option value="@t">@t</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-success w-100">Generar por Tipo</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

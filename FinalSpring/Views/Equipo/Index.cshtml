@@ -1,7 +1,7 @@
 @model IEnumerable<FinalSpring.Models.Equipo>
 
 @{
-    ViewData["Title"] = "Index";
+    ViewData["Title"] = "equipos";
 }
 
 <h1>Gestion de Equipos</h1>
@@ -16,7 +16,8 @@
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
     </div>
 }
-<table class="table">
+<div class="table-responsive">
+<table class="table table-hover align-middle">
     <thead>
         <tr>
             <th>
@@ -73,10 +74,11 @@
                     <form asp-action="Delete" asp-route-id="@item.EquipoId" method="post" style="display:inline;"
                           onsubmit="return confirm('Estas seguros de eliminar el registro?');">
                         @Html.AntiForgeryToken()
-                        <button type="submit" class="btn btn-danger">Delete</button>
+                            <button type="submit" class="btn btn-danger btn-sm">Delete</button>
                     </form>
                 </td>
         </tr>
 }
     </tbody>
 </table>
+</div>

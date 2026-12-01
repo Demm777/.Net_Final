@@ -1,0 +1,82 @@
+﻿@model FinalSpring.Models.DTOs.EquiposListaReporteDTO
+
+@{
+    ViewData["Title"] = Model.TituloReporte;
+}
+
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h2>@Model.TituloReporte</h2>
+            <p class="text-muted">Reporte generado desde el inventario de equipos.</p>
+        </div>
+        <div>
+            <a asp-action="Index" class="btn btn-outline-secondary me-2">← Volver al selector</a>
+            <a asp-action="ExportarExcelListadoEquipos"
+               asp-route-tipoReporte="@Model.TipoReporte"
+               asp-route-idFiltro="@Model.FiltroId"
+               asp-route-textoFiltro="@Model.FiltroTexto"
+               class="btn btn-outline-success me-2">Descargar Excel</a>
+            <button onclick="window.print()" class="btn btn-primary">🖨️ Imprimir / Guardar PDF</button>
+        </div>
+    </div>
+
+    <div class="card shadow-sm">
+        <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Equipos (@Model.Equipos.Count)</h5>
+        </div>
+        <div class="card-body p-0">
+            <table class="table table-striped table-hover mb-0 align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Código</th>
+                        <th>Marca</th>
+                        <th>Modelo</th>
+                        <th>Tipo</th>
+                        <th>Ubicación</th>
+                        <th>Cuentadante</th>
+                        <th>Proveedor</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Equipos.Any())
+                    {
+                        @foreach (var e in Model.Equipos)
+                        {
+                            <tr>
+                                <td class="fw-bold">@e.Codigo</td>
+                                <td>@e.Marca</td>
+                                <td>@e.Modelo</td>
+                                <td>@e.Tipo</td>
+                                <td>@e.Ubicacion</td>
+                                <td>@e.Cuentadante</td>
+                                <td>@e.Proveedor</td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center text-muted py-4">
+                                No hay equipos que coincidan con el criterio seleccionado.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        .btn, nav, footer {
+            display: none !important;
+        }
+
+        .card {
+            border: none !important;
+            box-shadow: none !important;
+        }
+    }
+</style>
