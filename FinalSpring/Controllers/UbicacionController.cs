@@ -1,5 +1,6 @@
 ﻿using FinalSpring.Data;
 using FinalSpring.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
@@ -30,6 +31,8 @@ namespace FinalSpring.Controllers
         }
             
         [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create(Ubicacion ubicacion)
         {
             if (!ModelState.IsValid)
@@ -87,6 +90,8 @@ namespace FinalSpring.Controllers
         }
 
         [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Ubicacion ubicacion)
         {
             if (!ModelState.IsValid)
@@ -139,6 +144,7 @@ namespace FinalSpring.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {

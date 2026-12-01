@@ -1,5 +1,6 @@
 ﻿using FinalSpring.Data;
 using FinalSpring.Models;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.Data.SqlClient;
@@ -81,6 +82,8 @@ namespace FinalSpring.Controllers
         }
 
         [HttpGet]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null)
@@ -98,6 +101,8 @@ namespace FinalSpring.Controllers
         }
 
         [HttpPost]
+        [Authorize]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Edit(Parte parte)
         {
             if (!ModelState.IsValid)
@@ -156,6 +161,7 @@ namespace FinalSpring.Controllers
         }
 
         [HttpPost]
+        [Authorize]
         [ValidateAntiForgeryToken]
         public async Task<IActionResult> Delete(int id)
         {

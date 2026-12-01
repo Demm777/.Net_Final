@@ -1,9 +1,10 @@
 ﻿using FinalSpring.Models;
+using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
 
 namespace FinalSpring.Data
 {
-    public class FinalSpringContext : DbContext
+    public class FinalSpringContext : IdentityDbContext<ApplicationUser>
     {
         //constructor
         public FinalSpringContext(DbContextOptions<FinalSpringContext> options)
@@ -18,6 +19,8 @@ namespace FinalSpring.Data
  
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
+            //Insertar entidades del Membership
+            base.OnModelCreating(modelBuilder);
             modelBuilder.ApplyConfiguration(new ProveedorConfig());
             modelBuilder.ApplyConfiguration(new EncargadosConfig());
             modelBuilder.ApplyConfiguration(new UbicacionConfig());
